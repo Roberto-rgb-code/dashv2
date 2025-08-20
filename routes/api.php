@@ -3,7 +3,11 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Api\{
-    KpiController, SeriesController, CategoriaController, GeoController, CalidadController
+    KpiController,
+    SeriesController,
+    CategoriaController,
+    GeoController,
+    CalidadController
 };
 
 /*
@@ -15,20 +19,20 @@ use App\Http\Controllers\Api\{
 */
 
 /** KPIs y series */
-Route::get('/kpis',              [KpiController::class, 'summary']);
-Route::get('/series/prestamos',  [SeriesController::class, 'prestamosMensual']);
-Route::get('/series/abonos',     [SeriesController::class, 'abonosMensual']);
+Route::get('/kpis',             [KpiController::class, 'summary']);
+Route::get('/series/prestamos', [SeriesController::class, 'prestamosMensual']);
+Route::get('/series/abonos',    [SeriesController::class, 'abonosMensual']);
 
 /** Top categorías */
-Route::get('/top/estatus',       [CategoriaController::class, 'topEstatus']);
-Route::get('/top/promotoras',    [CategoriaController::class, 'topPromotoras']);
+Route::get('/top/estatus',      [CategoriaController::class, 'topEstatus']);
+Route::get('/top/promotoras',   [CategoriaController::class, 'topPromotoras']);
 
 /** Geo */
-Route::get('/geo/puntos',        [GeoController::class, 'puntosUsuarios']);   // puntos (lat/lng)
-Route::get('/geo/choropleth',    [GeoController::class, 'choroplethEstado']); // agregación por estado (si tu controlador la implementa)
+Route::get('/geo/puntos',       [GeoController::class, 'puntosUsuarios']);   // puntos (lat/lng)
+Route::get('/geo/choropleth',   [GeoController::class, 'choroplethEstado']); // agregación por estado
 
 /** Calidad de datos */
-Route::get('/calidad/nulos',     [CalidadController::class, 'nulosClave']);
+Route::get('/calidad/nulos',    [CalidadController::class, 'nulosClave']);
 
 /*
 |--------------------------------------------------------------------------
@@ -44,8 +48,8 @@ Route::get('/__debug/schema', function () {
     $schema = request('schema', DB::getDatabaseName());
 
     $tables = DB::select("
-        SELECT TABLE_NAME 
-        FROM information_schema.TABLES 
+        SELECT TABLE_NAME
+        FROM information_schema.TABLES
         WHERE TABLE_SCHEMA = ?
         ORDER BY TABLE_NAME
     ", [$schema]);
@@ -53,8 +57,8 @@ Route::get('/__debug/schema', function () {
     $out = [];
     foreach ($tables as $t) {
         $cols = DB::select("
-            SELECT COLUMN_NAME, DATA_TYPE, COLUMN_TYPE 
-            FROM information_schema.COLUMNS 
+            SELECT COLUMN_NAME, DATA_TYPE, COLUMN_TYPE
+            FROM information_schema.COLUMNS
             WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?
             ORDER BY ORDINAL_POSITION
         ", [$schema, $t->TABLE_NAME]);
